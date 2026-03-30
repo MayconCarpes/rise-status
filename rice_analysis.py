@@ -16,11 +16,11 @@ import os
 print("Baixando o dataset de Doenças do Arroz...")
 caminho_base = kagglehub.dataset_download("hosen42/rice-leaf-disease-images")
 
-# O TRUQUE MÁGICO: Farejador de pastas
-# Ele vai procurar a pasta exata onde as subclasses (doenças) estão guardadas
+
+
 diretorio_dataset = caminho_base
 for root, dirs, files in os.walk(caminho_base):
-    if len(dirs) > 1: # Se achou mais de uma pasta (as doenças), é aqui!
+    if len(dirs) > 1:
         diretorio_dataset = root
         break
 
@@ -50,7 +50,7 @@ dataset_validacao = tf.keras.utils.image_dataset_from_directory(
   batch_size=tamanho_lote)
 
 nomes_classes = dataset_treino.class_names
-print(f"\n✅ AGORA SIM! AS CLASSES REAIS SÃO: {nomes_classes}\n")
+print(f"\n AS CLASSES REAIS SÃO: {nomes_classes}\n")
 
 # Criando a IA
 modelo = keras.Sequential([
@@ -132,7 +132,7 @@ HTML_TEMPLATE = """
 </head>
 <body>
     <div class="dashboard">
-        <h2>🌾 AgroVision AI</h2>
+        <h2> AgroVision AI</h2>
         <p class="subtitle">Insira uma imagem de Folha de Arroz para diagnóstico</p>
 
         {% if not classe_predita %}
